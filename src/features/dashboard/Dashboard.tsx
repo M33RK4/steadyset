@@ -68,7 +68,7 @@ export function Dashboard() {
         </h1>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.45fr_1fr]">
         <TodayCard day={todayDay} running={running?.id ?? null} onStart={() => start(todayDay.planned, today)} onLog={() => setLogOpen(true)} onLogWorkout={() => setLogWorkoutOpen(true)} onDelete={removeSession} exName={(id) => ex.get(id)?.name ?? "Exercise"} />
 
         <section className="card p-6 space-y-5" aria-labelledby="week-h">
@@ -109,7 +109,7 @@ export function Dashboard() {
         </section>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="card p-6" aria-labelledby="up-h">
           <h2 id="up-h" className="text-2xl mb-3">
             Coming up
@@ -160,13 +160,20 @@ export function Dashboard() {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold truncate">{s.title}</p>
                       <p className="text-sm text-muted">
+                        {/* phones: the calendar's mark instead of the badge, leaving room for the name */}
+                        <span className="sm:hidden inline-flex align-[-2px] mr-1.5">
+                          <StatusDot status={s.status === "completed" ? "completed" : "partial"} size={14} />
+                          <span className="sr-only">{s.status === "completed" ? "Completed, " : "Partial, "}</span>
+                        </span>
                         {formatDuration(s.durationSeconds)}
                         {p.sets ? ` · ${plural(p.sets, "set")}` : ""}
                       </p>
                     </div>
-                    <Badge tone={s.status === "completed" ? "done" : "partial"}>{s.status === "completed" ? "Completed" : "Partial"}</Badge>
+                    <span className="hidden sm:block">
+                      <Badge tone={s.status === "completed" ? "done" : "partial"}>{s.status === "completed" ? "Completed" : "Partial"}</Badge>
+                    </span>
                     {p.total > 0 && <IconButton icon="edit" label={`Edit ${s.title}`} size={36} className="text-muted -mr-2" onClick={() => setEditId(s.id)} />}
-                    <IconButton icon="trash" label={`Delete ${s.title}`} size={36} className="text-muted" onClick={() => void removeSession(s.id)} />
+                    <IconButton icon="trash" label={`Delete ${s.title}`} size={36} className="text-muted -mr-2" onClick={() => void removeSession(s.id)} />
                   </li>
                 );
               })}
@@ -292,10 +299,10 @@ function TodayCard({
         </p>
       </div>
       {exs.length > 0 && (
-        <ol className="relative grid gap-y-2 text-[15px] max-w-md rounded-ctl bg-surface/75 backdrop-blur-sm p-3 -mx-1 [[data-theme=summit]_&]:bg-transparent [[data-theme=summit]_&]:backdrop-blur-none [[data-theme=summit]_&]:p-0 [[data-theme=summit]_&]:mx-0">
+        <ol className="relative grid gap-y-2 text-[15px] max-w-md rounded-ctl bg-surface/75 backdrop-blur-sm p-3 [[data-theme=summit]_&]:bg-transparent [[data-theme=summit]_&]:backdrop-blur-none [[data-theme=summit]_&]:p-0">
           {exs.map((e, i) => (
             <li key={e.id} className="flex items-baseline gap-2 min-w-0">
-              <span className="num text-muted w-5 text-right shrink-0">{i + 1}</span>
+              <span className="num text-muted w-4 shrink-0">{i + 1}</span>
               <ExerciseName exerciseId={e.exerciseId} name={exName(e.exerciseId)} className="flex-1 font-medium" />
               <span className="text-muted text-sm whitespace-nowrap ml-auto pl-2">{formatTarget(e)}</span>
             </li>

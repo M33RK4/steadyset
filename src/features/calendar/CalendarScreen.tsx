@@ -83,7 +83,7 @@ function MonthView({ cursor, onSelect }: { cursor: string; onSelect: (d: string)
   const days = useMemo(() => monthGrid(cursor, prefs.weekStartsOn).map((d) => buildDay(ctx, d)), [ctx, cursor, prefs.weekStartsOn]);
   return (
     <div className="card p-2 sm:p-3">
-      <div className="grid grid-cols-7 mb-1" aria-hidden="true">
+      <div className="grid grid-cols-7 gap-1 mb-1" aria-hidden="true">
         {orderedWeekdays(prefs.weekStartsOn).map((w) => (
           <div key={w} className="text-center text-xs font-semibold text-muted py-1">
             {WEEKDAY_SHORT[w]}
@@ -116,7 +116,7 @@ function DayCell({ day, outside, onClick }: { day: CalendarDay; outside: boolean
       aria-label={dayLabel(day)}
       aria-current={day.isToday ? "date" : undefined}
       className={cx(
-        "relative min-h-[64px] sm:min-h-[92px] rounded-ctl p-1.5 sm:p-2 text-left flex flex-col gap-1 border transition-colors",
+        "relative min-h-[64px] sm:min-h-[92px] rounded-ctl p-1.5 sm:p-2 flex flex-col items-center justify-center sm:items-stretch sm:justify-start sm:text-left gap-1 border transition-colors",
         day.isToday ? "border-accent border-2 bg-accent-soft/60" : "border-transparent hover:border-line hover:bg-raised",
         outside && "opacity-45",
       )}
@@ -135,7 +135,7 @@ function WeekView({ cursor, onSelect }: { cursor: string; onSelect: (d: string) 
   const ctx = useCalendarContext();
   const days = useMemo(() => weekDates(cursor, prefs.weekStartsOn).map((d) => buildDay(ctx, d)), [ctx, cursor, prefs.weekStartsOn]);
   return (
-    <div className="grid sm:grid-cols-7 gap-2">
+    <div className="grid grid-cols-1 sm:grid-cols-7 gap-2">
       {days.map((d) => (
         <button
           key={d.date}
@@ -171,7 +171,7 @@ function AgendaView({ from, onSelect }: { from: string; onSelect: (d: string) =>
   const ctx = useCalendarContext();
   const days = useMemo(() => Array.from({ length: 14 }, (_, i) => buildDay(ctx, addDays(from, i))), [ctx, from]);
   return (
-    <ol className="card divide-y divide-line">
+    <ol className="card overflow-hidden divide-y divide-line">
       {days.map((d) => (
         <li key={d.date}>
           <button type="button" onClick={() => onSelect(d.date)} className={cx("w-full text-left flex items-center gap-4 px-4 py-3 hover:bg-raised", d.isToday && "bg-accent-soft/60")} aria-current={d.isToday ? "date" : undefined}>

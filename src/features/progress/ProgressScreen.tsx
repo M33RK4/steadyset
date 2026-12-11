@@ -94,7 +94,7 @@ function ExerciseHistory() {
   const weighted = hist.filter((h) => h.topWeight !== null);
   return (
     <section className="card p-5 space-y-4" aria-labelledby="exh-h">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="exh-h" className="text-lg">
           Exercise history
         </h2>

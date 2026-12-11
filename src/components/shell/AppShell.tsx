@@ -83,8 +83,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       {/* Top bar: full navigation on desktop, brand + quick actions on phones */}
-      <header className="sticky top-0 z-40 px-3 md:px-6 pt-3">
-        <div className="dock mx-auto max-w-6xl rounded-card flex items-center gap-1 min-[440px]:gap-2 h-16 pl-3 pr-2 md:pl-4">
+      {/* same side gaps and width as the page below, so the bar's edges line up with its cards */}
+      <header className="sticky top-0 z-40 mx-auto w-full max-w-6xl px-4 md:px-8 pt-3">
+        <div className={cx("dock rounded-card flex items-center gap-1 min-[440px]:gap-2 h-16 pr-2", mode === "user" ? "pl-3 min-[440px]:pl-3.5" : "pl-4 min-[440px]:pl-5")}>
           <Link href="/" aria-label="Steadyset" className="flex items-center gap-2 shrink-0 mr-auto lg:mr-4">
             <BrandMark />
             <span className="brand top-word leading-none">Steadyset</span>
@@ -225,7 +226,7 @@ function MobileDock({ path, active }: { path: string; active: string | null }) {
   };
 
   return (
-    <nav aria-label="Main" className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),12px)]">
+    <nav aria-label="Main" className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-4 md:px-8 pb-[max(env(safe-area-inset-bottom),12px)]">
       <ul
         ref={list}
         className="dock relative mx-auto max-w-md rounded-card flex items-center justify-between p-1.5 touch-none"
@@ -357,7 +358,7 @@ function ShellSkeleton() {
     <div className="space-y-4" aria-busy="true" aria-label="Loading">
       <div className="skeleton h-12 w-72" />
       <div className="skeleton h-56 w-full" />
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="skeleton h-32" />
         <div className="skeleton h-32" />
         <div className="skeleton h-32" />
@@ -516,7 +517,7 @@ function GuestBanner({ configured }: { configured: boolean }) {
             <>Accounts aren't configured on this deployment, so your data is saved on this device only. See the README to connect Supabase.</>
           )}
         </p>
-        <button type="button" onClick={() => setHidden(true)} aria-label="Dismiss" className="h-8 w-8 -m-1 grid place-items-center rounded-btn hover:bg-line shrink-0">
+        <button type="button" onClick={() => setHidden(true)} aria-label="Dismiss" className="h-8 w-8 -my-1 -mr-2 grid place-items-center rounded-btn hover:bg-line shrink-0">
           <Icon name="x" size={16} />
         </button>
       </div>

@@ -69,7 +69,7 @@ export function SettingsScreen() {
 
       <Section title="Appearance" description="Both themes have every feature, in a light and a dark version.">
         <div className="space-y-5">
-          <div className="grid sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Theme">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Theme">
             {THEMES.map((t) => (
               <button
                 key={t.id}

@@ -101,7 +101,7 @@ export function Dialog({
             </h2>
             {c.description && <div className="text-muted text-sm mt-1">{c.description}</div>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="h-10 w-10 -mr-2 -mt-1 grid place-items-center rounded-ctl hover:bg-raised shrink-0">
+          <button type="button" onClick={onClose} aria-label="Close" className="h-10 w-10 -mr-2.5 -mt-1 grid place-items-center rounded-ctl hover:bg-raised shrink-0">
             <Icon name="x" size={20} />
           </button>
         </div>

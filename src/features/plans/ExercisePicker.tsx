@@ -26,7 +26,7 @@ export function SearchAndFilter({ query, setQuery, group, setGroup }: { query: s
         <Icon name="search" size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input className="field pl-10" type="search" placeholder="Search by name, muscle or equipment" value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
-      <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Filter by muscle group">
+      <div className="flex gap-1.5 overflow-x-auto py-1 -my-1 px-px -mx-px" role="group" aria-label="Filter by muscle group">
         {[null, ...MUSCLE_FILTERS].map((g) => (
           <button
             key={g ?? "all"}
@@ -61,7 +61,7 @@ export function ExercisePicker({ open, onClose, onPick, title = "Add exercise" }
         {list.length === 0 ? (
           <p className="text-muted text-center py-8">No exercises match. Try another search or filter.</p>
         ) : (
-          <ul className="grid sm:grid-cols-2 gap-2">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {list.map((e) => (
               <li key={e.id}>
                 <button type="button" onClick={() => onPick(e.id)} className="w-full text-left flex items-center gap-3 rounded-ctl border border-line p-2 hover:border-accent hover:bg-raised">

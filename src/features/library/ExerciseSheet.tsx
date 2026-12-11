@@ -42,7 +42,7 @@ function ExerciseSheet({ exerciseId, onClose }: { exerciseId: string | null; onC
     <Dialog open={!!e} onClose={onClose} title={e?.name ?? ""} size="lg">
       {e && (
         <div className="space-y-5">
-          <div className="grid gap-5 md:grid-cols-2 md:items-center">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:items-center">
             <ExerciseDemo key={e.id} animation={e.animation} name={e.name} />
             <div className="space-y-4">
               {exerciseDescription(e) && (

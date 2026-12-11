@@ -94,7 +94,7 @@ export function BuddiesScreen() {
         {b.loading && !b.buddies.length ? (
           <Skeleton className="h-40" />
         ) : b.buddies.length ? (
-          <div className="grid gap-4 lg:grid-cols-2 items-start">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 items-start">
             {[...b.buddies]
               .sort((x, y) => Number(liveOf(b.live, y.id).isLive) - Number(liveOf(b.live, x.id).isLive))
               .map((buddy) => (
@@ -148,7 +148,7 @@ function ConnectPanel() {
 
   return (
     <section className="card hero-surface overflow-hidden" aria-label="Connect with a buddy">
-      <div className="grid md:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <div className="p-6 space-y-4">
           <div>
             <p className="eyebrow">Step 1 · share</p>

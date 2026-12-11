@@ -160,7 +160,7 @@ export function PlanEditor() {
   return (
     <div className="space-y-6 pb-24">
       <div className="flex items-center gap-2">
-        <button type="button" onClick={cancel} className="h-11 w-11 -ml-2 grid place-items-center rounded-ctl hover:bg-raised" aria-label="Back to My Workouts">
+        <button type="button" onClick={cancel} className="h-11 w-11 -ml-4 -mr-1 grid place-items-center rounded-ctl hover:bg-raised" aria-label="Back to My Workouts">
           <Icon name="chevronLeft" />
         </button>
         <h1 className="text-3xl flex-1">{isNew ? "Create plan" : "Edit plan"}</h1>
@@ -546,9 +546,9 @@ function DayEditor({
           <span className="sr-only">Workout name for {label}</span>
           <input className="field font-semibold" value={day.name} onChange={(e) => onChange({ name: e.target.value })} maxLength={80} />
         </label>
-        <label>
+        <label className="flex-1 sm:flex-none">
           <span className="sr-only">Day type</span>
-          <select className="field w-auto" value={day.kind} onChange={(e) => onChange({ kind: e.target.value as DayKind, optional: e.target.value === "activity" ? true : day.optional })}>
+          <select className="field w-full sm:w-auto" value={day.kind} onChange={(e) => onChange({ kind: e.target.value as DayKind, optional: e.target.value === "activity" ? true : day.optional })}>
             {(Object.keys(DAY_KIND_LABEL) as DayKind[]).map((k) => (
               <option key={k} value={k}>
                 {DAY_KIND_LABEL[k]}
@@ -556,7 +556,7 @@ function DayEditor({
             ))}
           </select>
         </label>
-        <div className="flex gap-1">
+        <div className="flex gap-1 -mr-2">
           {onMoveDay && (
             <>
               <IconButton icon="arrowUp" label={`Move ${day.name} earlier in the cycle`} disabled={isFirst} onClick={() => onMoveDay(-1)} />
@@ -604,12 +604,12 @@ function DayEditor({
                   return (
                     <li key={pe.id} className="rounded-ctl border border-line bg-raised p-3 space-y-3">
                       <div className="flex items-center gap-2">
-                        <span className="num text-muted w-5 text-right shrink-0">{i + 1}</span>
+                        <span className="num text-muted w-4 shrink-0">{i + 1}</span>
                         <ExerciseName exerciseId={info?.id} name={info?.name ?? "Unknown exercise"} className="font-semibold flex-1" />
                         {info?.custom && <Badge tone="accent">Custom</Badge>}
                         <IconButton icon="arrowUp" label={`Move ${info?.name} up`} size={38} disabled={i === 0} onClick={() => onExMove(i, -1)} />
                         <IconButton icon="arrowDown" label={`Move ${info?.name} down`} size={38} disabled={i === day.exercises.length - 1} onClick={() => onExMove(i, 1)} />
-                        <IconButton icon="x" label={`Remove ${info?.name}`} size={38} onClick={() => onExRemove(pe.id)} />
+                        <IconButton icon="x" label={`Remove ${info?.name}`} size={38} className="-mr-2" onClick={() => onExRemove(pe.id)} />
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 items-end">
                         {pe.targetUnit !== "minutes" && <SmallNum label="Sets" value={pe.sets} min={1} max={20} onChange={(v) => onExChange(pe.id, { sets: v })} />}

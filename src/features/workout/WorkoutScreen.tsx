@@ -78,7 +78,7 @@ function StartChooser() {
         <p className="text-muted mt-1">Pick a day from your plan, or start an empty session and add exercises as you go.</p>
       </header>
       {plan ? (
-        <ul className="grid sm:grid-cols-2 gap-3">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {days.map((d) => (
             <li key={d.id}>
               <button type="button" onClick={() => start(d, today)} className="card w-full text-left p-4 flex items-center gap-3 hover:border-accent transition-colors">
@@ -155,7 +155,7 @@ function ActiveWorkout() {
     <div className="space-y-5">
       {/* Header */}
       <div className="flex items-start gap-3">
-        <Link href="/" className="h-11 w-11 -ml-2 grid place-items-center rounded-ctl hover:bg-raised shrink-0" aria-label="Leave workout screen (the workout stays in progress)">
+        <Link href="/" className="h-11 w-11 -ml-4 -mr-1 grid place-items-center rounded-ctl hover:bg-raised shrink-0" aria-label="Leave workout screen (the workout stays in progress)">
           <Icon name="chevronLeft" />
         </Link>
         <div className="flex-1 min-w-0">
@@ -206,7 +206,7 @@ function ActiveWorkout() {
           <h2 id="ex-list-h" className="text-lg">
             Exercises
           </h2>
-          <Button size="sm" variant="ghost" icon="plus" onClick={() => setPickerOpen(true)}>
+          <Button size="sm" variant="ghost" icon="plus" className="-mr-3" onClick={() => setPickerOpen(true)}>
             Add exercise
           </Button>
         </div>
@@ -610,7 +610,7 @@ function SecondaryActions({ se, onShowTips, showTips }: { se: SessionExercise; o
 
 function Tips({ steps, mistakes, safety, breathing }: { steps: string[]; mistakes: string[]; safety: string[]; breathing?: string }) {
   return (
-    <div className="grid md:grid-cols-2 gap-4 text-[15px] border-t border-line pt-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[15px] border-t border-line pt-4">
       <div>
         <h3 className="font-semibold mb-1.5">How to do it</h3>
         <ol className="list-decimal pl-5 space-y-1">

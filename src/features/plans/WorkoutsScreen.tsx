@@ -278,7 +278,7 @@ function PlanCard({ plan }: { plan: Plan }) {
           {template && (
             <Button
               size="sm"
-              variant="ghost"
+              variant="secondary"
               icon="restore"
               onClick={async () => {
                 const ok = await confirm({
@@ -297,7 +297,7 @@ function PlanCard({ plan }: { plan: Plan }) {
           )}
           <Button
             size="sm"
-            variant="ghost"
+            variant="secondary"
             icon="archive"
             onClick={() => {
               commit((d) => archivePlan(d, plan.id, !plan.archivedAt));
@@ -310,7 +310,7 @@ function PlanCard({ plan }: { plan: Plan }) {
           </Button>
           <Button
             size="sm"
-            variant="ghost"
+            variant="secondary"
             icon="trash"
             className="text-danger"
             onClick={async () => {
@@ -420,7 +420,7 @@ function DayDetail({ day, label, canStart, onStart, exName }: { day: PlanDay; la
         <ol className="divide-y divide-line">
           {items.map((e, i) => (
             <li key={e.id} className="py-2 flex items-baseline gap-3">
-              <span className="num text-muted w-5 text-right shrink-0">{i + 1}</span>
+              <span className="num text-muted w-4 shrink-0">{i + 1}</span>
               <ExerciseName exerciseId={e.exerciseId} name={exName(e.exerciseId)} className="flex-1 font-medium" />
               <span className="text-sm text-muted whitespace-nowrap">
                 {formatTarget(e)}

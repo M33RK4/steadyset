@@ -150,7 +150,7 @@ export function LogWorkoutDialog({ open, onClose, date: initialDate, sessionId }
         }
       >
         <div className="space-y-5">
-          <div className="grid gap-4 sm:grid-cols-[1.4fr_1fr_0.8fr]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1.4fr_1fr_0.8fr]">
             <Field label="Name">
               {(id) => <input id={id} className="field" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Legs, Upper body" />}
             </Field>

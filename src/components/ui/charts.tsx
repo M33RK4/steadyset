@@ -68,7 +68,9 @@ export function BarChart({ data, label, unit = "", height = 180 }: { data: { lab
 export function LineChart({ points, label, unit = "", height = 180 }: { points: { label: string; value: number }[]; label: string; unit?: string; height?: number }) {
   const W = 600;
   const H = height;
-  const padL = 40;
+  const padL = 46;
+  // room for half of the last date, which is centred under the last point
+  const padR = 24;
   const padB = 26;
   const id = useId();
   if (points.length === 0) return null;
@@ -82,7 +84,7 @@ export function LineChart({ points, label, unit = "", height = 180 }: { points: 
   const pad = (hi - lo) * 0.15;
   lo -= pad;
   hi += pad;
-  const x = (i: number) => padL + (points.length === 1 ? (W - padL) / 2 : (i * (W - padL - 12)) / (points.length - 1));
+  const x = (i: number) => padL + (points.length === 1 ? (W - padL - padR) / 2 : (i * (W - padL - padR)) / (points.length - 1));
   const y = (v: number) => 6 + (H - padB - 10) * (1 - (v - lo) / (hi - lo));
   const d = points.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.value)}`).join(" ");
   const step = Math.max(1, Math.ceil(points.length / 6));
@@ -92,8 +94,8 @@ export function LineChart({ points, label, unit = "", height = 180 }: { points: 
         <title id={id}>{label}</title>
         {[lo + pad, (lo + hi) / 2, hi - pad].map((v, i) => (
           <g key={i}>
-            <line x1={padL} x2={W} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeDasharray="3 4" />
-            <text x={padL - 6} y={y(v) + 4} textAnchor="end" fontSize="12" fill="var(--muted)">
+            <line x1={padL - 4} x2={W} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeDasharray="3 4" />
+            <text x={padL - 12} y={y(v) + 4} textAnchor="end" fontSize="12" fill="var(--muted)">
               {Math.round(v * 10) / 10}
             </text>
           </g>

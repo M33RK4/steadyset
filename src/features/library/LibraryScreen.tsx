@@ -57,7 +57,7 @@ export function LibraryScreen() {
           Try a different search, or clear the muscle filter.
         </EmptyState>
       ) : (
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
           {list.slice(0, shown).map((e) => (
             <li key={e.id}>
               {/* fetched on touch, not as each card scrolls into view: scrolling shouldn't cost data */}
@@ -106,7 +106,7 @@ export function ExerciseDetailScreen() {
       <Link href="/library" className="inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-ink">
         <Icon name="chevronLeft" size={16} /> Library
       </Link>
-      <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
         <div className="lg:sticky lg:top-24">
           <ExerciseDemo animation={e.animation} name={e.name} />
         </div>
@@ -170,7 +170,7 @@ export function ExerciseDetailScreen() {
               <p>{e.breathing}</p>
             </section>
           )}
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {e.mistakes.length > 0 && (
               <section className="card p-4">
                 <h2 className="text-lg mb-2">Common mistakes</h2>

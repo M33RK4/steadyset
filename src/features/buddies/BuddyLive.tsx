@@ -115,7 +115,7 @@ export function BuddyStrip({ onlyLive, title }: { onlyLive?: boolean; title?: st
   return (
     <section aria-label={title ?? "Buddies"} className="space-y-2">
       {title && <p className="eyebrow">{title}</p>}
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {shown.map((b) => {
           const l = liveOf(live, b.id);
           return (
