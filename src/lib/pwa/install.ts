@@ -5,10 +5,13 @@ import { nativeApp } from "./native";
 
 // Installing Steadyset as an app: registers the service worker and works out what "Install app"
 // should do on this device. Android gets the APK (served from public/); iPhones can't run one, so
-// they get Add to Home Screen instead.
+// they get a profile that puts the app on the Home Screen (see iphoneProfile.ts).
 
 /** The Android app: it opens the live site, so it updates with every deploy. */
 export const APK_URL = "/steadyset.apk";
+
+/** The iPhone version: a profile that adds the app to the Home Screen. */
+export const IPHONE_URL = "/steadyset.mobileconfig";
 
 let installed = false;
 const listeners = new Set<() => void>();

@@ -14,7 +14,7 @@ import { Dialog, useToast } from "@/components/ui/Dialog";
 import { Icon } from "@/components/ui/Icon";
 import { LilyFlower, Ridge } from "@/components/ui/ThemeArt";
 import type { ThemeId } from "@/lib/domain/types";
-import { APK_URL, useInstallState } from "@/lib/pwa/install";
+import { APK_URL, IPHONE_URL, useInstallState } from "@/lib/pwa/install";
 import { nativeApp } from "@/lib/pwa/native";
 
 function Section({ id, title, children, description }: { id?: string; title: string; description?: string; children: ReactNode }) {
@@ -399,6 +399,8 @@ function ThemePreview({ theme }: { theme: ThemeId }) {
   );
 }
 
+const Strong = ({ children }: { children: ReactNode }) => <span className="font-bold text-ink">{children}</span>;
+
 function InstallSection() {
   const state = useInstallState();
   return (
@@ -408,16 +410,35 @@ function InstallSection() {
           <Icon name="check" size={20} /> Steadyset is installed on this device.
         </p>
       ) : state === "ios" ? (
-        <p className="text-sm text-muted">
-          The app is only available on Android for now. On iPhone or iPad, open this page in Safari, tap <span className="font-bold text-ink">Share</span>, then <span className="font-bold text-ink">Add to Home Screen</span>.
-        </p>
+        <div className="space-y-3 text-sm text-muted">
+          {/* no `download` here: Safari would save it as a file instead of offering to install it */}
+          <a href={IPHONE_URL} className={buttonClass()}>
+            <Icon name="download" size={20} />
+            Download for iPhone
+          </a>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>
+              In Safari, tap the button above, then <Strong>Allow</Strong>.
+            </li>
+            <li>
+              Open the iPhone&apos;s Settings app and tap <Strong>Profile Downloaded</Strong>.
+            </li>
+            <li>
+              Tap <Strong>Install</Strong>. Steadyset is now on your Home Screen.
+            </li>
+          </ol>
+          <p>Your iPhone may warn that the profile isn&apos;t signed, because Steadyset isn&apos;t in the App Store. It only adds the app&apos;s icon.</p>
+          <p>
+            Without a download: in Safari, tap <Strong>Share</Strong>, then <Strong>Add to Home Screen</Strong>.
+          </p>
+        </div>
       ) : (
         <div className="space-y-2">
           <a href={APK_URL} download="Steadyset.apk" className={buttonClass()}>
             <Icon name="download" size={20} />
             Install app
           </a>
-          <p className="text-sm text-muted">Only available on Android. Your phone may ask you to allow the install.</p>
+          <p className="text-sm text-muted">This one is for Android. Your phone may ask you to allow the install. On an iPhone, open this page in Safari to get the iPhone version.</p>
         </div>
       )}
     </Section>
